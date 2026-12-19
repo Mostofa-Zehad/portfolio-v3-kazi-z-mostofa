@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaussian-Copula Stochastic Dispatch for Thermal-Led Microgrids | Kazi Z. Mostofa</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Portfolio CSS -->
+  <link rel="stylesheet" href="../assets/css/portfolio.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="cursor-glow"></div>
+
+      <!-- Top bar -->
+  <header id="navbar" class="topbar" role="navigation" aria-label="Main navigation">
+    <div class="topbar-inner">
+      <a href="../index.html" class="topbar-brand">
+        <span class="brand-mark">KZM</span>
+      </a>
+      <button class="menu-toggle" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen overlay menu -->
+  <div class="nav-mobile" id="nav-mobile">
+    <nav class="nav-links">
+      <a href="../index.html#hero"><span class="nav-num">01</span>Home</a>
+      <a href="../index.html#about"><span class="nav-num">02</span>About</a>
+      <a href="../index.html#education"><span class="nav-num">03</span>Education</a>
+      <a href="../index.html#experience"><span class="nav-num">04</span>Experience</a>
+      <a href="../index.html#projects"><span class="nav-num">05</span>Projects</a>
+      <a href="../index.html#skills"><span class="nav-num">06</span>Skills</a>
+      <a href="../index.html#research"><span class="nav-num">07</span>Research</a>
+      <a href="../index.html#contact"><span class="nav-num">08</span>Contact</a>
+    </nav>
+    <div class="nav-mobile-footer">
+      <div class="social-links">
+        <a href="https://www.facebook.com/ZeeeHad/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/zeee.had?igsh=MTN2eGo4bXg1Nnl6YQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/kmzehad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://scholar.google.com/citations?user=7v_fFJYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+        <a href="https://orcid.org/my-orcid?orcid=0000-0001-6263-1922" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+        <a href="https://www.researchgate.net/profile/Kazi_Mostofa?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+      </div>
+      <div class="nav-mobile-status"><span class="status-dot"></span> Open to research &amp; industry collaboration</div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- ═══════════════════════════════════════════════════ HERO -->
+    <div class="project-hero">
+      <div class="container">
+        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        <span class="project-hero-tag">[PhD Research Project — Power Systems &amp; Stochastic Optimization]</span>
+        <h1>Gaussian-Copula-Driven Stochastic MILP for Day-Ahead Economic Dispatch of a Thermal-Led Microgrid</h1>
+        <p class="project-hero-tagline">
+          Dependence-Aware Scenario Generation &bull; Rank-Structured Gaussian Copula &bull;
+          Stochastic MILP &bull; Tok School, Alaska
+        </p>
+        <div class="pills-row">
+          <span class="pill">Gaussian Copula</span>
+          <span class="pill">Electric–Thermal Dependence</span>
+          <span class="pill">Stochastic MILP</span>
+          <span class="pill">BESS Degradation-Aware</span>
+          <span class="pill">Cold-Climate Microgrid</span>
+          <span class="pill">DOE / GE Vernova</span>
+        </div>
+        <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+          <a href="#challenge"      class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Challenge</a>
+          <a href="#framework"      class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Framework</a>
+          <a href="#validation"     class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Validation</a>
+          <a href="#results"        class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Results</a>
+          <a href="#robustness"     class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Robustness</a>
+          <a href="#publication"    class="btn-outline" style="font-size:0.8rem;padding:0.4rem 0.9rem;">Publication</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════ CONTENT -->
+    <div class="project-content">
+      <div class="container">
+
+        <!-- ── INNOVATION SNAPSHOT ─────────────────────────────── -->
+        <div class="card fade-in" style="margin-bottom:2.5rem;background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%);color:#f1f5f9;">
+          <h3 style="font-family:var(--font-heading);font-size:1rem;color:#38bdf8;margin-bottom:1rem;text-transform:uppercase;letter-spacing:0.08em;">
+            <i class="fa-solid fa-bolt" style="margin-right:0.5rem;"></i>Innovation Snapshot
+          </h3>
+          <p style="font-size:1.05rem;line-height:1.7;color:#e2e8f0;margin-bottom:1.2rem;">
+            This work builds a <strong style="color:#38bdf8;">Gaussian-copula-driven stochastic MILP</strong> for day-ahead economic dispatch
+            of a CHP–PV–BESS microgrid in sub-arctic Alaska. The core innovation is a scenario engine that
+            simultaneously preserves <strong style="color:#38bdf8;">same-hour electric–thermal dependence</strong> (Kendall's&nbsp;τ&nbsp;→&nbsp;ρ mapping)
+            and <strong style="color:#38bdf8;">within-series temporal correlation</strong> (Toeplitz structures),
+            producing joint 24-hour trajectories that reflect realistic coincident-peak conditions —
+            something independent-marginal approaches systematically miss.
+          </p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;">
+            <div style="background:#1e3a5f;border-radius:8px;padding:0.9rem;text-align:center;">
+              <div style="font-size:1.7rem;font-weight:700;color:#38bdf8;">−8.1%</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;">Worst-case daily cost<br>(winter)</div>
+            </div>
+            <div style="background:#1e3a5f;border-radius:8px;padding:0.9rem;text-align:center;">
+              <div style="font-size:1.7rem;font-weight:700;color:#34d399;">−29.1%</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;">BESS degradation cost<br>(winter)</div>
+            </div>
+            <div style="background:#1e3a5f;border-radius:8px;padding:0.9rem;text-align:center;">
+              <div style="font-size:1.7rem;font-weight:700;color:#fbbf24;">−2.9%</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;">Grid import<br>(winter)</div>
+            </div>
+            <div style="background:#1e3a5f;border-radius:8px;padding:0.9rem;text-align:center;">
+              <div style="font-size:1.7rem;font-weight:700;color:#f87171;">0.0243</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;">Correlation MAE(ρ)<br>Rank-Struct. GC</div>
+            </div>
+            <div style="background:#1e3a5f;border-radius:8px;padding:0.9rem;text-align:center;">
+              <div style="font-size:1.7rem;font-weight:700;color:#c084fc;">$120</div>
+              <div style="font-size:0.78rem;color:#94a3b8;margin-top:0.2rem;">VSS (winter)<br>6.3% over deterministic</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── WORKFLOW ─────────────────────────────────────────── -->
+        <div class="project-section fade-in" id="framework">
+          <h2 class="project-section-title"><i class="fa-solid fa-diagram-project"></i>Dependence-Aware Dispatch Framework</h2>
+          <div class="figure-wrapper fade-in">
+            <img src="../images/project0_workflow diagram.png" alt="Five-step workflow: Inputs → Marginal Modeling → Copula Calibration → Scenario Generation → Stochastic MILP" />
+            <div class="figure-caption">
+              <strong>Figure 1 — End-to-End Research Pipeline.</strong>
+      Historical demand data is converted to hour-indexed marginals, lifted through a calibrated Gaussian copula to produce 1,000 joint 24-hour electric–thermal scenarios, then fed into a stochastic MILP that minimises expected daily operating cost subject to CHP heat–electric coupling, BESS SOC dynamics, and tariff-consistent grid exchange.
+            </div>
+          </div>
+        </div>
+
+          <div class="grid-2" style="margin-top:1.5rem;">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-share-nodes" style="margin-right:0.5rem;"></i>Gaussian-Copula Scenario Engine
+              </h4>
+              <p>A rank-based Gaussian copula is calibrated from historical PIT-transformed demand data.
+                Same-hour electric–thermal dependence is encoded via Kendall's&nbsp;τ&nbsp;→ Gaussian-copula ρ
+                at each hour h. Within-series temporal structure is captured using Toeplitz correlation matrices
+                (lag-one parameterisation). The final PSD correlation matrix is a blend of the structured baseline
+                and empirical PIT correlation, projected to the nearest positive semidefinite matrix.
+                1,000 joint 24-hour trajectory pairs are sampled and mapped back through fitted quantile functions.</p>
+              <p style="margin-top:0.75rem;"><strong>Three copula constructions benchmarked:</strong></p>
+              <ul class="cert-list">
+                <li><strong>Rank-Structured GC</strong> — lowest fidelity error, adopted for dispatch (MAE&nbsp;=&nbsp;0.0243)</li>
+                <li><strong>IFM GC</strong> — Ledoit–Wolf shrinkage on score covariance (MAE&nbsp;=&nbsp;0.0318)</li>
+                <li><strong>Kronecker GC</strong> — block-structured parameterisation (MAE&nbsp;=&nbsp;0.0858)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-gears" style="margin-right:0.5rem;"></i>Stochastic MILP Formulation
+              </h4>
+              <p><strong>Objective:</strong> Minimise expected daily operating cost across S scenarios — comprising
+                CHP fuel costs, time-varying grid import tariffs ($0.55/kWh), a convex piecewise battery degradation proxy,
+                and thermal feasibility penalties for unmet or surplus heat.</p>
+              <p style="margin-top:0.7rem;"><strong>Key constraints:</strong></p>
+              <ul class="cert-list">
+                <li>Electric power balance (per hour, per scenario)</li>
+                <li>Thermal adequacy via non-negative slack variables s<sup>+</sup>&nbsp;/&nbsp;s<sup>−</sup></li>
+                <li>CHP thermal-led coupling: thermal and electric outputs linked through fixed efficiencies (η<sub>th</sub>&nbsp;=&nbsp;0.60,&nbsp;η<sub>e</sub>&nbsp;=&nbsp;0.25)</li>
+                <li>BESS SOC recursion, energy &amp; power bounds, charge/discharge exclusivity</li>
+                <li>Grid import big-M gating; simultaneous import/export prohibited</li>
+              </ul>
+              <p style="margin-top:0.7rem;"><strong>Solver:</strong> Pyomo&nbsp;6.7&nbsp;+&nbsp;CBC&nbsp;2.10 (open-source)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── CASE STUDY ──────────────────────────────────────── -->
+        <div class="project-section fade-in" id="case-study">
+          <h2 class="project-section-title"><i class="fa-solid fa-map-location-dot"></i>Case Study: Tok School Microgrid, Alaska</h2>
+          <div class="grid-2" style="align-items:start;">
+            <div>
+              <div class="figure-wrapper">
+                <img src="../images/project0_one line diagram.png"
+                     alt="One-line diagram of the Tok School microgrid showing CHP, PV, BESS, grid intertie, and three served facilities" />
+                <div class="figure-caption">
+                  <strong>Figure 2 — Tok School Microgrid, One-Line Diagram.</strong>
+                  A biomass-fired CHP (thermal-led, 288 kW thermal / 120 kW electric) supplies heat and electricity
+                  to three campus buildings. A 375-kWh Li-ion BESS and 51-kW rooftop PV complement generation;
+                  a utility intertie provides import-only backup at $0.55/kWh.
+                </div>
+              </div>
+            </div>
+            <div>
+              <p>Tok School in Tok, Alaska is a remote, sub-arctic campus with no connection to the statewide Railbelt grid.
+                Space-heating demand dominates year-round — making this a prototypical <em>thermal-led</em> microgrid where
+                dispatch decisions are fundamentally constrained by heat requirements.
+                The research was conducted in collaboration with the <strong>U.S. Department of Energy</strong> and <strong>GE Vernova</strong>.</p>
+              <div class="table-wrapper" style="margin-top:1.2rem;">
+                <table>
+                  <thead>
+                    <tr><th>Parameter</th><th>Value</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Facilities served</td><td>School (17,000 ft²), Greenhouse (1,000 ft²), Hockey Rink (3,100 ft²)</td></tr>
+                    <tr><td>CHP — thermal / electric capacity</td><td>288 kW / 120 kW (max fuel 480 kW)</td></tr>
+                    <tr><td>CHP efficiencies (thermal / electric)</td><td>0.60 / 0.25</td></tr>
+                    <tr><td>Rooftop PV</td><td>51 kW</td></tr>
+                    <tr><td>BESS — energy / power</td><td>375 kWh / 187.5 kW charge–discharge</td></tr>
+                    <tr><td>BESS SOC bounds</td><td>10%–80% (37.5–300 kWh)</td></tr>
+                    <tr><td>Grid import tariff</td><td>$0.55/kWh (no export credit)</td></tr>
+                    <tr><td>Fuel cost</td><td>$0.05/kWh (biomass)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── OPERATIONAL CHALLENGE ───────────────────────────── -->
+        <div class="project-section fade-in" id="challenge">
+          <h2 class="project-section-title"><i class="fa-solid fa-triangle-exclamation"></i>Operational Challenge</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-link-slash" style="margin-right:0.5rem;"></i>Ignored Dependence Structure
+              </h4>
+              <p>In a cold-climate microgrid, electric and thermal loads move together — a cold snap simultaneously drives
+                heating and lighting demand. Historical data shows a same-hour Pearson correlation of
+                <strong>ρ(E,T)&nbsp;≈&nbsp;0.976</strong> in winter. Conventional dispatch models that treat electric and
+                thermal loads as independent random variables fail to reproduce this coupling, generating scenario bundles
+                that understate coincident peak conditions and lead to overly optimistic dispatch decisions.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-battery-half" style="margin-right:0.5rem;"></i>Consequences for Dispatch Quality
+              </h4>
+              <p>Ignoring dependence causes two compounding problems:
+                (1) Scenarios miss realistic worst-case joint peaks, so the optimiser undercommits CHP and reserves insufficient BESS capacity —
+                leading to excessive and unplanned grid imports at peak-tariff hours.
+                (2) Underestimated coincident stress leads to shallow, scattered BESS discharge cycles
+                rather than targeted deep discharges at the true peak — inflating cycle count and degradation cost.</p>
+            </div>
+          </div>
+          <div class="note-box" style="margin-top:1.2rem;">
+            <p><strong>What this paper solves:</strong> A Gaussian-copula scenario engine is constructed that embeds the full
+              electric–thermal dependence structure — same-hour coupling at every hour h and within-series temporal correlation —
+              so the stochastic MILP hedges against realistic joint-peak scenarios rather than statistically average ones.</p>
+          </div>
+        </div>
+
+        <!-- ── CORE TECHNICAL CONTRIBUTIONS ─────────────────────── -->
+        <div class="project-section fade-in" id="contributions">
+          <h2 class="project-section-title"><i class="fa-solid fa-star"></i>Core Technical Contributions</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-circle-nodes" style="margin-right:0.5rem;"></i>1. Rank-Structured Gaussian Copula
+              </h4>
+              <p>Calibrated from historical PIT-transformed demand data. Same-hour dependence encoded via Kendall's&nbsp;τ → ρ
+                conversion at each of the 24 scheduling hours. Temporal structure enforced via Toeplitz lag-one templates.
+                Final correlation matrix projected to nearest PSD matrix before sampling.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-arrow-right-arrow-left" style="margin-right:0.5rem;"></i>2. Preserved Temporal Correlation
+              </h4>
+              <p>Within-series temporal correlation is preserved for both electric (lag-1 AR&nbsp;≈&nbsp;0.862 winter,&nbsp;0.904 summer)
+                and thermal series independently, preventing scenario pathways from being physically implausible hour-to-hour transitions.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-scale-balanced" style="margin-right:0.5rem;"></i>3. Two-Sided Thermal Feasibility Slacks
+              </h4>
+              <p>Thermal balance is enforced via non-negative slack variables for both unmet heat (s<sup>−</sup>)
+                and surplus heat (s<sup>+</sup>), each penalised asymmetrically in the objective.
+                This eliminates the "run-hot" bias of one-sided penalty formulations without requiring a rigid thermal equality.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-battery-three-quarters" style="margin-right:0.5rem;"></i>4. Convex Piecewise Degradation Proxy
+              </h4>
+              <p>BESS degradation cost is modelled as a convex piecewise function of depth and throughput,
+                making cycle-depth-dependent wear costs tractable within the MILP. This prevents the optimiser
+                from making unrealistically deep discharge decisions that would be invalidated by accurate degradation accounting.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-code-compare" style="margin-right:0.5rem;"></i>5. Three-Way Copula Benchmark
+              </h4>
+              <p>Rank-Structured, IFM (Ledoit–Wolf shrinkage), and Kronecker-structured Gaussian copulas are
+                compared using dependence-fidelity metrics (overall correlation MAE and E–T block MAE) against
+                empirical PIT correlations. The benchmark provides a principled model selection criterion rather
+                than an ad-hoc choice.</p>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-magnifying-glass-chart" style="margin-right:0.5rem;"></i>6. VSS and SOC Sensitivity Analysis
+              </h4>
+              <p>Value of the Stochastic Solution (VSS) quantifies the expected-cost advantage of scenario-based
+                scheduling over forecast-only deterministic dispatch. An initial-SOC sensitivity (75–300&nbsp;kWh)
+                demonstrates diminishing returns once BESS power limits bind — a practical insight for microgrid
+                planning and battery sizing decisions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── DEPENDENCE VALIDATION ───────────────────────────── -->
+        <div class="project-section fade-in" id="validation">
+          <h2 class="project-section-title"><i class="fa-solid fa-chart-line"></i>Model Validation — Dependence Fidelity</h2>
+          <div class="figure-wrapper fade-in">
+            <img src="../images/tok_correlation_comparison metric.png"
+                 alt="Bar charts comparing overall correlation MAE and E-T block MAE for three Gaussian copula models" />
+            <div class="figure-caption">
+              <strong>Figure 3 — Dependence-Fidelity Comparison Across Three Copula Models.</strong>
+              Overall correlation MAE(ρ) (left) and electric–thermal block MAE(ρ) (right) measured against
+              empirical PIT correlations from historical data. Rank-Structured GC achieves the lowest error
+              on both metrics (0.0243 and 0.0270, respectively) and is adopted for all subsequent dispatch results.
+              Kronecker GC underperforms substantially on the E–T block — the metric that directly governs
+              coincident-peak scenario fidelity.
+            </div>
+          </div>
+
+          <div class="table-wrapper" style="margin-top:1.5rem;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Copula Model</th>
+                  <th>Overall Correlation MAE(ρ)</th>
+                  <th>E–T Block MAE(ρ)</th>
+                  <th>Adopted for Dispatch?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Rank-Structured GC</strong></td>
+                  <td><strong>0.0243</strong></td>
+                  <td><strong>0.0270</strong></td>
+                  <td style="color:#16a34a;font-weight:600;">✓ Yes — lowest error</td>
+                </tr>
+                <tr>
+                  <td>IFM GC (Ledoit–Wolf shrinkage)</td>
+                  <td>0.0318</td>
+                  <td>0.0397</td>
+                  <td style="color:#6b7280;">No</td>
+                </tr>
+                <tr>
+                  <td>Kronecker GC</td>
+                  <td>0.0858</td>
+                  <td>0.1068</td>
+                  <td style="color:#6b7280;">No — under-fits E–T clusters</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grid-2" style="margin-top:1.5rem;">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">Scenario Calibration — Winter</h4>
+              <ul class="cert-list">
+                <li>P10–P90 marginal coverage: 91.7% (E), 95.8% (T)</li>
+                <li>Average band width: 6.727 kWh (E), 6.403 kWh (T)</li>
+                <li>Same-hour correlation ρ(E,T): <strong>0.976</strong></li>
+                <li>Cross-lag ρ(E→T, T→E): 0.848, 0.835</li>
+                <li>Temporal AR(1) mean: 0.862 (both series)</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">Scenario Calibration — Summer</h4>
+              <ul class="cert-list">
+                <li>P10–P90 marginal coverage: 92.8% (E), 95.8% (T)</li>
+                <li>Average band width: 5.391 kWh (E), 2.714 kWh (T)</li>
+                <li>Same-hour correlation ρ(E,T): <strong>0.936 / 0.946</strong></li>
+                <li>Cross-lag ρ(E→T, T→E): 0.878, 0.855</li>
+                <li>Temporal AR(1) mean: 0.904 (both series)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── DISPATCH RESULTS ────────────────────────────────── -->
+        <div class="project-section fade-in" id="results">
+          <h2 class="project-section-title"><i class="fa-solid fa-chart-bar"></i>Operational Impact</h2>
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid" style="margin-bottom:1.5rem;">
+            <div class="kpi-card">
+              <div class="kpi-label">Worst-Case Daily Cost (Winter)</div>
+              <div class="kpi-value">−8.1%</div>
+              <div class="kpi-detail">$2,010 &rarr; $1,847</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">BESS Degradation Cost (Winter)</div>
+              <div class="kpi-value">−29.1%</div>
+              <div class="kpi-detail">$9.60 &rarr; $6.81</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Grid Import (Winter)</div>
+              <div class="kpi-value">−2.9%</div>
+              <div class="kpi-detail">3,030 &rarr; 2,942 kWh</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Worst-Case Daily Cost (Summer)</div>
+              <div class="kpi-value">−4.2%</div>
+              <div class="kpi-detail">$404.92 &rarr; $387.74</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">BESS Degradation Cost (Summer)</div>
+              <div class="kpi-value">−24.2%</div>
+              <div class="kpi-detail">$8.64 &rarr; $6.55</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Grid Import (Summer)</div>
+              <div class="kpi-value">−5.1%</div>
+              <div class="kpi-detail">599.89 &rarr; 570.88 kWh</div>
+            </div>
+          </div>
+
+          <div class="note-box" style="margin-bottom:1.5rem;">
+            <p><strong>Why these improvements occur:</strong>
+              Dependence-preserving copula scenarios expose realistic coincident electric–thermal peaks
+              that independent-marginal scenarios systematically understate. The optimizer responding to
+              these joint-stress scenarios commits CHP and BESS resources more strategically —
+              specifically, it schedules shallower but more precisely timed BESS discharges
+              (reducing degradation) and pre-positions dispatch decisions to avoid expensive peak-hour
+              grid imports.</p>
+          </div>
+
+          <!-- Winter dispatch figure -->
+          <div class="figure-wrapper fade-in">
+            <img src="../images/tok_winter_dispatch.png"
+                 alt="Stacked area chart showing 24-hour winter dispatch: CHP, PV, BESS discharge, and grid import, plus BESS SOC trajectory" />
+            <div class="figure-caption">
+              <strong>Figure 4 — Winter Day-Ahead Dispatch (January 15) — Worst-Case Copula Scenario.</strong>
+              CHP (amber) operates in thermal-led mode and provides the base electric supply.
+              PV contributes a negligible midday fraction in winter (near-zero at latitude 63°N in January).
+              BESS performs shallow, targeted discharges (75 kW operational cap) to reduce peak grid imports at hours 10–14.
+              Grid import (red) covers remaining demand; no export credit applies.
+              The lower panel shows BESS SOC depleting from 80% (300 kWh) to the minimum bound (10%, 37.5 kWh)
+              across 19 discharge events — with the SOC trajectory reflecting strategic rather than opportunistic cycling.
+            </div>
+          </div>
+
+          <!-- Seasonal comparison table -->
+          <h3 style="font-family:var(--font-heading);font-size:1rem;margin-top:2rem;margin-bottom:1rem;color:var(--accent);">
+            Copula vs. Independent Marginals — Operational Summary
+          </h3>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Independent (Winter)</th>
+                  <th>Copula (Winter)</th>
+                  <th>Δ Winter</th>
+                  <th>Independent (Summer)</th>
+                  <th>Copula (Summer)</th>
+                  <th>Δ Summer</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Worst-case daily cost ($)</td>
+                  <td>2,010</td><td><strong>1,847</strong></td><td style="color:#16a34a;">−8.1%</td>
+                  <td>404.92</td><td><strong>387.74</strong></td><td style="color:#16a34a;">−4.2%</td>
+                </tr>
+                <tr>
+                  <td>Total grid import (kWh)</td>
+                  <td>3,030</td><td><strong>2,942</strong></td><td style="color:#16a34a;">−2.9%</td>
+                  <td>599.89</td><td><strong>570.88</strong></td><td style="color:#16a34a;">−5.1%</td>
+                </tr>
+                <tr>
+                  <td>BESS degradation cost ($)</td>
+                  <td>9.60</td><td><strong>6.81</strong></td><td style="color:#16a34a;">−29.1%</td>
+                  <td>8.64</td><td><strong>6.55</strong></td><td style="color:#16a34a;">−24.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box" style="margin-top:1.2rem;">
+            <p><strong>Winter cost decomposition (worst-case copula scenario):</strong>
+              Total&nbsp;=&nbsp;$1,847.40 &nbsp;|&nbsp; Fuel cost:&nbsp;$222.32 &nbsp;|&nbsp;
+              Grid import cost:&nbsp;$1,618.27 &nbsp;|&nbsp; BESS degradation:&nbsp;$6.81.</p>
+          </div>
+        </div>
+
+        <!-- ── ROBUSTNESS / SENSITIVITY ────────────────────────── -->
+        <div class="project-section fade-in" id="robustness">
+          <h2 class="project-section-title"><i class="fa-solid fa-shield-halved"></i>Robustness Insights</h2>
+
+          <div class="figure-wrapper fade-in">
+            <img src="../images/tok_soc_sensitivity.png"
+                 alt="Three-panel chart showing how increasing initial BESS SOC reduces total cost, grid import, and changes discharge event count" />
+            <div class="figure-caption">
+              <strong>Figure 5 — BESS Initial SOC Sensitivity (Winter Day, Jan. 15).</strong>
+              As initial SOC increases from 75&nbsp;kWh (20%) to 300&nbsp;kWh (80%), total operating cost falls from
+              $498.52 to $387.14 and grid import drops from 758.37 to 570.79&nbsp;kWh.
+              Discharge events plateau at 19 after 187.5&nbsp;kWh, and peak-hour (h10) import savings stagnate —
+              indicating that BESS power limits (75&nbsp;kW discharge cap) and CHP coupling constraints become
+              binding before energy capacity is exhausted. Higher initial SOC is a strong resilience lever,
+              but incremental benefits taper once power constraints dominate.
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:1.5rem;">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-battery-full" style="margin-right:0.5rem;"></i>Initial SOC Sensitivity Summary
+              </h4>
+              <div class="table-wrapper">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Initial SOC (kWh)</th>
+                      <th>Total Cost ($)</th>
+                      <th>Grid Import (kWh)</th>
+                      <th>Discharge Events</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>75 (20%)</td><td>498.52</td><td>758.37</td><td>7</td></tr>
+                    <tr><td>100 (27%)</td><td>485.87</td><td>735.37</td><td>8</td></tr>
+                    <tr><td>187.5 (50%)</td><td>441.61</td><td>655.37</td><td>19</td></tr>
+                    <tr><td><strong>300 (80%)</strong></td><td><strong>387.14</strong></td><td><strong>570.79</strong></td><td>19</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.6rem;">
+                <i class="fa-solid fa-arrows-left-right-to-line" style="margin-right:0.5rem;"></i>Value of the Stochastic Solution (VSS)
+              </h4>
+              <p>VSS measures the expected-cost advantage of scenario-based stochastic scheduling
+                over a deterministic baseline (single-forecast trajectory). VSS is positive in both seasons,
+                confirming the practical value of uncertainty-aware dispatch:</p>
+              <div class="table-wrapper" style="margin-top:0.8rem;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Season</th>
+                      <th>Deterministic Cost ($)</th>
+                      <th>Stochastic Cost ($)</th>
+                      <th>VSS ($)</th>
+                      <th>VSS (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Winter (Jan. 15)</td><td>1,905</td><td>1,785</td><td><strong>120</strong></td><td style="color:#16a34a;font-weight:600;">6.30%</td></tr>
+                    <tr><td>Summer (Jun. 21)</td><td>385</td><td>372</td><td><strong>13</strong></td><td style="color:#16a34a;font-weight:600;">3.38%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TOOLS & IMPLEMENTATION ──────────────────────────── -->
+        <div class="project-section fade-in" id="tools">
+          <h2 class="project-section-title"><i class="fa-solid fa-screwdriver-wrench"></i>Tools &amp; Implementation</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-laptop-code" style="margin-right:0.5rem;"></i>Optimization &amp; Modeling Stack
+              </h4>
+              <ul class="cert-list">
+                <li>Python 3.11</li>
+                <li>Pyomo 6.7 — algebraic MILP modeling</li>
+                <li>CBC 2.10 — open-source MILP solver</li>
+                <li>SciPy / statsmodels — marginal distribution fitting, KS validation</li>
+                <li>NumPy / Pandas — data wrangling, scenario management</li>
+                <li>Matplotlib — dispatch stack and scenario visualization</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">
+                <i class="fa-solid fa-database" style="margin-right:0.5rem;"></i>Data Sources
+              </h4>
+              <ul class="cert-list">
+                <li>NREL NSRDB — hourly irradiance, Tok, AK (63.3°N)</li>
+                <li>NREL building energy data — calibrated hourly electric and thermal demand profiles</li>
+                <li>Clarkson University / DOE project — metered campus load data</li>
+                <li>GE Vernova — CHP device parameters and fuel curves</li>
+                <li>NREL ATB 2023 — BESS capital and degradation cost assumptions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PUBLICATION ─────────────────────────────────────── -->
+        <div class="project-section fade-in" id="publication">
+          <div class="pub-box">
+            <h4>Journal Paper — Under Review</h4>
+            <p style="font-style:italic;font-size:1.02rem;">
+              "Gaussian-Copula-Driven Stochastic Modeling for Economic Dispatch of a Thermal-Led Microgrid in Cold Climate"
+            </p>
+            <p style="margin-top:0.6rem;">
+              <strong>Authors:</strong> Kazi Z. Mostofa, Yazhou "Leo" Jiang<br/>
+              <strong>Affiliation:</strong> Electrical &amp; Computer Engineering, Clarkson University, Potsdam, NY<br/>
+              <strong>Venue:</strong> Electric Power Systems Research (Elsevier)
+            </p>
+            <p style="margin-top:0.6rem;font-size:0.88rem;color:var(--text-muted);">
+              <strong>Keywords:</strong> Gaussian copula &bull; correlated uncertainties &bull; electric-thermal demand coupling &bull;
+              scenario-based optimization &bull; resilient economic dispatch &bull; thermal-led microgrids
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Kazi Z. Mostofa. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/portfolio.js"></script>
+</body>
+</html>

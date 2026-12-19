@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT-Based Remote Monitoring of Solar PV Systems | Kazi Z. Mostofa</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Portfolio CSS -->
+  <link rel="stylesheet" href="../assets/css/portfolio.css" />
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="cursor-glow"></div>
+
+      <!-- Top bar -->
+  <header id="navbar" class="topbar" role="navigation" aria-label="Main navigation">
+    <div class="topbar-inner">
+      <a href="../index.html" class="topbar-brand">
+        <span class="brand-mark">KZM</span>
+      </a>
+      <button class="menu-toggle" id="nav-hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-toggle-icon"><span></span><span></span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-screen overlay menu -->
+  <div class="nav-mobile" id="nav-mobile">
+    <nav class="nav-links">
+      <a href="../index.html#hero"><span class="nav-num">01</span>Home</a>
+      <a href="../index.html#about"><span class="nav-num">02</span>About</a>
+      <a href="../index.html#education"><span class="nav-num">03</span>Education</a>
+      <a href="../index.html#experience"><span class="nav-num">04</span>Experience</a>
+      <a href="../index.html#projects"><span class="nav-num">05</span>Projects</a>
+      <a href="../index.html#skills"><span class="nav-num">06</span>Skills</a>
+      <a href="../index.html#research"><span class="nav-num">07</span>Research</a>
+      <a href="../index.html#contact"><span class="nav-num">08</span>Contact</a>
+    </nav>
+    <div class="nav-mobile-footer">
+      <div class="social-links">
+        <a href="https://www.facebook.com/ZeeeHad/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/zeee.had?igsh=MTN2eGo4bXg1Nnl6YQ%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/kmzehad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://scholar.google.com/citations?user=7v_fFJYAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+        <a href="https://orcid.org/my-orcid?orcid=0000-0001-6263-1922" target="_blank" rel="noopener noreferrer" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+        <a href="https://www.researchgate.net/profile/Kazi_Mostofa?ev=hdr_xprf" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate"><i class="fa-brands fa-researchgate"></i></a>
+      </div>
+      <div class="nav-mobile-status"><span class="status-dot"></span> Open to research &amp; industry collaboration</div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <div class="project-hero">
+      <div class="container">
+        <a href="../index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Portfolio</a>
+        <span class="project-hero-tag">IoT &amp; Cloud</span>
+        <h1>IoT-Based Remote Monitoring of Solar PV Systems</h1>
+        <p class="project-hero-tagline">Cloud-connected monitoring with real-time performance dashboard using NodeMCU &amp; ThingSpeak</p>
+        <div class="pills-row">
+          <span class="pill">NodeMCU ESP8266</span>
+          <span class="pill">ThingSpeak Cloud</span>
+          <span class="pill">Real-time Dashboard</span>
+          <span class="pill">Fault Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-content">
+      <div class="container">
+
+        <!-- Overview -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-circle-info"></i>Project Overview</h2>
+          <p>This project addresses the lack of real-time visibility in off-grid solar installations. We developed an IoT-enabled system to monitor critical PV parameters—voltage, current, power, irradiance, and temperature—remotely and continuously via cloud.</p>
+          <div class="figure-wrapper" style="margin-top:1.5rem;">
+            <img src="../images/project1-overview.png" alt="IoT Solar PV Monitoring System Overview" />
+          </div>
+        </div>
+
+        <!-- Features -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-list-check"></i>Features</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">Hardware</h4>
+              <ul class="cert-list">
+                <li>Low-cost hardware using NodeMCU (ESP8266) microcontroller</li>
+                <li>LM35 — panel temperature sensor</li>
+                <li>DHT11 — ambient temperature and humidity</li>
+                <li>BH1750 — irradiance measurement</li>
+                <li>INA219 — power (voltage + current) measurement</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h4 style="color:var(--accent);font-family:var(--font-heading);margin-bottom:0.75rem;">Software &amp; Connectivity</h4>
+              <ul class="cert-list">
+                <li>Real-time data uploaded to ThingSpeak IoT dashboard</li>
+                <li>On-site LCD display for local monitoring</li>
+                <li>Data transmission every 15 seconds</li>
+                <li>Encrypted API key access for cloud security</li>
+                <li>Mobile dashboard viewing for field users</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Architecture -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-network-wired"></i>System Architecture</h2>
+          <p>The system is designed with a three-tier layout: a solar charge controller at the base, MCU and sensors in the middle, and a display unit at the top. Data is transmitted every 15 seconds to the cloud.</p>
+          <div class="figure-wrapper" style="margin-top:1.5rem;">
+            <img src="../images/project1-architecture.png" alt="System Architecture" />
+          </div>
+        </div>
+
+        <!-- Live Monitoring -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-chart-line"></i>Live Monitoring</h2>
+          <p>Using ThingSpeak, we display real-time plots of panel voltage, power, irradiance, and temperature. Users can identify performance trends and faults instantly from any browser or mobile device.</p>
+          <div class="figure-wrapper" style="margin-top:1.5rem;">
+            <img src="../images/project1-dashboard.png" alt="ThingSpeak Dashboard" />
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-chart-bar"></i>Results</h2>
+          <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
+            <div class="kpi-card">
+              <div class="kpi-label">Max Panel Voltage</div>
+              <div class="kpi-value">22V</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Peak Power Output</div>
+              <div class="kpi-value">4.8W</div>
+            </div>
+          </div>
+          <ul class="cert-list" style="margin-top:1rem;">
+            <li>Daylight performance tracked consistently with irradiance curve</li>
+            <li>Efficiency improved through early fault detection</li>
+          </ul>
+          <div class="figure-wrapper" style="margin-top:1.5rem;">
+            <img src="../images/project1-results.png" alt="Results Charts" />
+          </div>
+        </div>
+
+        <!-- Cloud Security -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-shield-halved"></i>Cloud Security</h2>
+          <p>ThingSpeak access is secured with encrypted API keys. The system supports mobile dashboard viewing for users in the field and sends alert triggers for critical thresholds.</p>
+          <div class="figure-wrapper" style="margin-top:1.5rem;">
+            <img src="../images/project1-mobileappp.png" alt="Mobile App View" />
+          </div>
+        </div>
+
+        <!-- Applications & Impact -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-globe"></i>Applications &amp; Impact</h2>
+          <p>Ideal for rural electrification programs, off-grid academic test beds, and microgrid monitoring. The system improves solar system longevity, maintenance planning, and energy accountability.</p>
+        </div>
+
+        <!-- Future Enhancements -->
+        <div class="project-section fade-in">
+          <h2 class="project-section-title"><i class="fa-solid fa-rocket"></i>Future Enhancements</h2>
+          <ul class="cert-list">
+            <li>Integrate load isolation via smart relay control</li>
+            <li>Expand to multi-panel PV farms</li>
+            <li>Add solar tracking and ML-based fault prediction</li>
+          </ul>
+        </div>
+
+        <!-- Publication -->
+        <div class="project-section fade-in">
+          <div class="pub-box">
+            <h4>Publication</h4>
+            <p>Energy Reports (Elsevier), 2023</p>
+            <p style="margin-top:0.4rem;">DOI: <a href="https://doi.org/10.1016/j.egyr.2023.09.060" target="_blank" rel="noopener noreferrer">10.1016/j.egyr.2023.09.060</a></p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Kazi Z. Mostofa. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/portfolio.js"></script>
+</body>
+</html>
