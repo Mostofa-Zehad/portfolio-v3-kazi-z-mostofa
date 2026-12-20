@@ -6,6 +6,105 @@
 (function () {
   'use strict';
 
+  /* ── 0. Dispatch-network background (canvas particle grid) ─ */
+  var netCanvas = document.getElementById('bg-network');
+
+  if (netCanvas) {
+    var ctx = netCanvas.getContext('2d');
+    var netReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var nodes = [];
+    var W = 0, H = 0;
+    var netRunning = true;
+
+    var ACCENT = '124, 108, 255';
+    var ACCENT_2 = '198, 255, 58';
+    var LINK_DIST = 140;
+
+    function resizeNet() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      netCanvas.width = W * dpr;
+      netCanvas.height = H * dpr;
+      netCanvas.style.width = W + 'px';
+      netCanvas.style.height = H + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var count = Math.min(70, Math.max(28, Math.round((W * H) / 22000)));
+      nodes = [];
+      for (var i = 0; i < count; i++) {
+        nodes.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: (Math.random() - 0.5) * 0.25,
+          r: Math.random() < 0.12 ? 2.4 : 1.4,
+          accent2: Math.random() < 0.18
+        });
+      }
+    }
+
+    function stepNet() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < 0) n.x = W; else if (n.x > W) n.x = 0;
+        if (n.y < 0) n.y = H; else if (n.y > H) n.y = 0;
+      }
+
+      for (var a = 0; a < nodes.length; a++) {
+        for (var b = a + 1; b < nodes.length; b++) {
+          var dx = nodes[a].x - nodes[b].x;
+          var dy = nodes[a].y - nodes[b].y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINK_DIST) {
+            var alpha = (1 - dist / LINK_DIST) * 0.18;
+            ctx.strokeStyle = 'rgba(' + ACCENT + ', ' + alpha.toFixed(3) + ')';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(nodes[a].x, nodes[a].y);
+            ctx.lineTo(nodes[b].x, nodes[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        ctx.fillStyle = 'rgba(' + (node.accent2 ? ACCENT_2 : ACCENT) + ', 0.55)';
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (netRunning && !netReducedMotion) {
+        window.requestAnimationFrame(stepNet);
+      }
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      netRunning = document.visibilityState === 'visible';
+      if (netRunning && !netReducedMotion) {
+        window.requestAnimationFrame(stepNet);
+      }
+    });
+
+    var resizeNetTimer = null;
+    window.addEventListener('resize', function () {
+      window.clearTimeout(resizeNetTimer);
+      resizeNetTimer = window.setTimeout(function () {
+        resizeNet();
+        if (netReducedMotion) stepNet();
+      }, 200);
+    });
+
+    resizeNet();
+    stepNet();
+  }
+
   /* ── 1. Scroll-based fade-in via IntersectionObserver ─── */
   const fadeEls = document.querySelectorAll('.fade-in');
 
