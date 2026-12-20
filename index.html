@@ -40,12 +40,13 @@
     <nav class="nav-links">
       <a href="index.html#hero"><span class="nav-num">01</span>Home</a>
       <a href="index.html#about"><span class="nav-num">02</span>About</a>
-      <a href="index.html#projects"><span class="nav-num">03</span>Projects</a>
-      <a href="index.html#research"><span class="nav-num">04</span>Research</a>
-      <a href="index.html#education"><span class="nav-num">05</span>Education</a>
-      <a href="index.html#experience"><span class="nav-num">06</span>Experience</a>
-      <a href="index.html#skills"><span class="nav-num">07</span>Skills</a>
-      <a href="index.html#contact"><span class="nav-num">08</span>Contact</a>
+      <a href="index.html#tool"><span class="nav-num">03</span>Tool</a>
+      <a href="index.html#projects"><span class="nav-num">04</span>Projects</a>
+      <a href="index.html#research"><span class="nav-num">05</span>Research</a>
+      <a href="index.html#education"><span class="nav-num">06</span>Education</a>
+      <a href="index.html#experience"><span class="nav-num">07</span>Experience</a>
+      <a href="index.html#skills"><span class="nav-num">08</span>Skills</a>
+      <a href="index.html#contact"><span class="nav-num">09</span>Contact</a>
     </nav>
     <div class="nav-mobile-footer">
       <div class="social-links">
@@ -136,20 +137,47 @@
         </div>
       </div>
     </section>
-    <!-- Section 3: Projects -->
+    <!-- Section 3: Tool -->
+    <section id="tool">
+      <div class="container">
+        <span class="section-label fade-in">Interactive Tool</span>
+        <h2 class="section-heading fade-in">NYISO Load Uncertainty Scenario Generator</h2>
+        <div class="grid-2 fade-in" style="align-items:center;gap:3rem;">
+          <div>
+            <p>Generate 50 probabilistic load scenarios for any day of the year using a Gaussian copula fitted to historical NYISO 11-zone load errors. Captures cross-zone dependencies, hour-to-hour correlations, and weather-adjusted analog day selection — the same methodology behind my NYISO research, available here as a live, interactive tool rather than a static write-up.</p>
+            <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-top:1.75rem;">
+              <div class="kpi-card">
+                <div class="kpi-value">11</div>
+                <div class="kpi-label">NYISO Zones</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value">264</div>
+                <div class="kpi-label">Copula Dimensions</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value">50</div>
+                <div class="kpi-label">Scenarios / Day</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-value">2011&ndash;2025</div>
+                <div class="kpi-label">Historical Data</div>
+              </div>
+            </div>
+            <a href="https://copula-engine.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="margin-top:2rem;">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+          <div>
+            <img src="images/copula_tool_thumb.jpg" alt="NYISO Load Uncertainty Scenario Generator app screenshot" style="border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);width:100%;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Projects -->
     <section id="projects">
       <div class="container">
         <span class="section-label fade-in">Portfolio</span>
         <h2 class="section-heading fade-in">Featured Projects</h2>
         <div class="projects-grid">
-
-          <div class="project-card fade-in">
-            <img class="project-thumb" src="images/copula_tool_thumb.jpg" alt="NYISO Load Uncertainty Scenario Generator app screenshot" />
-            <div class="project-tag">INTERACTIVE TOOL</div>
-            <div class="project-title">NYISO Load Uncertainty Scenario Generator</div>
-            <p class="project-desc">Generates 50 probabilistic load scenarios per day via a Gaussian copula fitted to historical NYISO 11-zone load errors, capturing cross-zone and hour-to-hour correlation.</p>
-            <a href="https://copula-engine.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.8rem;padding:0.5rem 1rem;margin-top:auto;">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-          </div>
 
           <div class="project-card fade-in">
             <div class="project-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
@@ -218,7 +246,7 @@
         </div>
       </div>
     </section>
-    <!-- Section 4: Research & Conferences -->
+    <!-- Section 5: Research & Conferences -->
     <section id="research">
       <div class="container">
         <span class="section-label fade-in">Research</span>
@@ -399,7 +427,7 @@
 
       </div>
     </section>
-    <!-- Section 5: Education -->
+    <!-- Section 6: Education -->
     <section id="education">
       <div class="container">
         <span class="section-label fade-in">Academic Background</span>
@@ -455,7 +483,7 @@
         </div>
       </div>
     </section>
-    <!-- Section 6: Work Experience -->
+    <!-- Section 7: Work Experience -->
     <section id="experience">
       <div class="container">
         <span class="section-label fade-in">Career</span>
@@ -548,7 +576,7 @@
         </div>
       </div>
     </section>
-    <!-- Section 7: Skills -->
+    <!-- Section 8: Skills -->
     <section id="skills">
       <div class="container">
         <span class="section-label fade-in">Expertise</span>
@@ -670,7 +698,7 @@
 
       </div>
     </section>
-    <!-- Section 8: Contact -->
+    <!-- Section 9: Contact -->
     <section id="contact">
       <div class="container">
         <span class="section-label fade-in">Contact</span>
