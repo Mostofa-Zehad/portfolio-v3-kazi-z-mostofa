@@ -677,7 +677,7 @@ section {
   align-items: center;
   width: min(420px, 90vw);
   aspect-ratio: 1 / 1;
-  margin: 2rem auto 0;
+  margin: 5.5rem auto 0;
 }
 
 /* ── Orbit nodes around hero photo ───────────────────────────*/
