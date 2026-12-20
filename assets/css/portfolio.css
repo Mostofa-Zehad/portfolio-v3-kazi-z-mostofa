@@ -1128,9 +1128,30 @@ section {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.6rem;
+  overflow: hidden;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   transition: transform var(--transition), border-color var(--transition);
+}
+
+.pub-thumb {
+  display: block;
+  width: calc(100% + 3.2rem);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin: -1.6rem -1.6rem 1.25rem;
+}
+
+.pub-thumb-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% + 3.2rem);
+  aspect-ratio: 16 / 9;
+  margin: -1.6rem -1.6rem 1.25rem;
+  background: var(--accent-soft);
+  color: var(--accent-2);
+  font-size: 2.2rem;
 }
 
 .pub-card:hover { transform: translateY(-4px); border-color: rgba(124, 108, 255, 0.4); box-shadow: var(--shadow-glow); }
