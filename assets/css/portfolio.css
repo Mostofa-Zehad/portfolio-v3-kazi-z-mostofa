@@ -1610,14 +1610,18 @@ details[open] summary::before { transform: rotate(90deg); }
    ============================================================ */
 .marquee {
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
   background: var(--bg-alt);
   overflow: hidden;
   padding: 14px 0;
-  position: relative;
-  z-index: 2;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
   width: 100%;
 }
+
+body { padding-bottom: 54px; }
 
 .marquee-track {
   display: flex;
