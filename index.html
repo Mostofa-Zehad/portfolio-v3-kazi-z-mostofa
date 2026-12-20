@@ -144,7 +144,7 @@
         <h2 class="section-heading fade-in">NYISO Load Uncertainty Scenario Generator</h2>
         <div class="grid-2 fade-in" style="align-items:center;gap:3rem;">
           <div>
-            <p>Generate 50 probabilistic load scenarios for any day of the year using a Gaussian copula fitted to historical NYISO 11-zone load errors. Captures cross-zone dependencies, hour-to-hour correlations, and weather-adjusted analog day selection — the same methodology behind my NYISO research, available here as a live, interactive tool rather than a static write-up.</p>
+            <p>Generates 50 load scenarios per day for NYISO's 11 zones to capture worst-case realizations for stochastic optimization. Independent sampling would understate how far load can jointly swing across zones and hours — a Gaussian copula fitted to historical NYISO load errors preserves that cross-zone and hour-to-hour correlation, so the scenario set reflects realistic joint-stress conditions rather than individually extreme but implausible outcomes.</p>
             <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);margin-top:1.75rem;">
               <div class="kpi-card">
                 <div class="kpi-value">11</div>
